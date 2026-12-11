@@ -32,6 +32,7 @@ import { useAdmin } from "@/contexts/AdminContext";
 import NetInfo from "@react-native-community/netinfo";
 import { verifyAdminPin } from "@/lib/adminAuth";
 import { useAppConfig } from "@/contexts/AppConfigContext";
+import { DonateModal } from "@/components/DonateModal";
 
 export default function AboutScreen({ compactHeader = false }: { compactHeader?: boolean }) {
   const colors = useThemeColors();
@@ -49,6 +50,7 @@ export default function AboutScreen({ compactHeader = false }: { compactHeader?:
   const [sending, setSending] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const [donateOpen, setDonateOpen] = useState(false);
 
   const { favorites } = useFavorites();
   const { history } = useHistory();
@@ -466,6 +468,24 @@ export default function AboutScreen({ compactHeader = false }: { compactHeader?:
             </View>
           )}
         </View>}
+
+        {/* تبرع · دعم القاموس */}
+        <View style={styles.section}>
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={() => setDonateOpen(true)}
+            style={[styles.accordionHeader, rowStyle, { backgroundColor: colors.card, borderColor: colors.border }]}
+            activeOpacity={0.78}
+            accessibilityLabel={t.donate.menuLabel}
+          >
+            <View style={[styles.accordionIcon, { backgroundColor: colors.tagBg }]}>
+              <Feather name="heart" size={18} color={colors.primary} />
+            </View>
+            <Text style={[styles.accordionTitle, { color: colors.text, textAlign }]}>{t.donate.menuLabel}</Text>
+            <Feather name="chevron-down" size={20} color={colors.gold} />
+          </TouchableOpacity>
+          <DonateModal visible={donateOpen} onClose={() => setDonateOpen(false)} />
+        </View>
 
         {controls.about_share && <View style={styles.section}>
           {renderSectionToggle("share", remoteSettings.labels.button_about_share.trim() || t.about.shareLabel, "share-2")}
