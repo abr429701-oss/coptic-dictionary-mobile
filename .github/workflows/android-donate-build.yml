@@ -1,0 +1,212 @@
+name: android-donate-build
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Apply the donate change and push it to main"
+        type: boolean
+        default: false
+      publish:
+        description: "Replace the APK behind the v1.3.1 download link"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack payload
+        env:
+          PAYLOAD: |
+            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
+        run: |
+          mkdir -p /tmp/payload
+          printf '%s' "$PAYLOAD" | base64 -d | tar xz -C /tmp/payload
+          ls -la /tmp/payload
+
+      - name: Apply the donate change
+        if: ${{ inputs.commit == true }}
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp /tmp/payload/constants_donate.ts constants/donate.ts
+          cp /tmp/payload/DonateModal.tsx components/DonateModal.tsx
+          python3 /tmp/payload/patch_donate.py .
+          git add constants/donate.ts components/DonateModal.tsx "app/(tabs)/about.tsx" contexts/LanguageContext.tsx
+          git commit -m "About: donate row and panel (InstaPay + currency accounts), version stays 1.3.1"
+          git push origin HEAD:main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install dependencies
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "1"
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Prebuild android project
+        env:
+          CI: "1"
+          EXPO_NO_TELEMETRY: "1"
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build release APK
+        run: |
+          set -e
+          grep -E "versionCode|versionName" android/app/build.gradle
+          sed -i 's/-Xmx[0-9]*m/-Xmx4096m/' android/gradle.properties || true
+          cd android
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Collect APK and check the version
+        run: |
+          set -e
+          ls -la android/app/build/outputs/apk/release/
+          cp android/app/build/outputs/apk/release/app-release.apk Coptic.Dictionary.1.3.1.apk
+          BT=$(ls -d ${ANDROID_HOME}/build-tools/* | tail -1)
+          $BT/aapt2 dump badging Coptic.Dictionary.1.3.1.apk | head -1 | tee badging.txt
+          grep -q "versionCode='42'" badging.txt
+          grep -q "versionName='1.3.1'" badging.txt
+          echo "apk bytes: $(stat -c %s Coptic.Dictionary.1.3.1.apk)"
+
+      - name: Capture phone-size screenshots
+        continue-on-error: true
+        run: bash /tmp/payload/capture-donate.sh Coptic.Dictionary.1.3.1.apk
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: donate-capture
+          path: capture-donate/
+          retention-days: 3
+
+      - name: Put screenshots on a preview branch
+        if: always()
+        run: |
+          set +e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls -la capture-donate || true
+          git switch -c donate-preview
+          git add -f capture-donate || true
+          git commit -m "donate screenshots (preview)" || echo "nothing to commit"
+          git push -f origin donate-preview || echo "preview branch push failed"
+          exit 0
+
+      - name: Replace the APK behind the v1.3.1 link
+        if: ${{ inputs.publish == true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release upload v1.3.1 Coptic.Dictionary.1.3.1.apk --clobber --repo abr429701-oss/coptic-dictionary-mobile
+          gh release view v1.3.1 --repo abr429701-oss/coptic-dictionary-mobile --json assets -q '.assets[] | "\(.name) \(.size) bytes"'
