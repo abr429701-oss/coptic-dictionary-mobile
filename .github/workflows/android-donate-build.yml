@@ -178,15 +178,16 @@ jobs:
           echo "apk bytes: $(stat -c %s Coptic.Dictionary.1.3.1.apk)"
 
       - name: Capture phone-size screenshots
-        continue-on-error: true
         run: bash /tmp/payload/capture-donate.sh Coptic.Dictionary.1.3.1.apk
 
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: donate-capture
-          path: capture-donate/
+          name: donate-build
+          path: |
+            capture-donate/
+            Coptic.Dictionary.1.3.1.apk
           retention-days: 3
 
       - name: Put screenshots on a preview branch
