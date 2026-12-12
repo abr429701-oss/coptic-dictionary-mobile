@@ -139,15 +139,15 @@ export default function AboutScreen({ compactHeader = false }: { compactHeader?:
     try {
       let shareMessage = "";
       if (lang === "ar") {
-        shareMessage = `يمكنك تحميل تطبيق coptic ⲭⲏⲙⲓ من خلال هذا الرابط:\n${currentAppLink}\n\nيتميز التطبيق بوجود قاموس قبطي متطور وقسم تعلم اللغة القبطية من الصفر بلا إنترنت`;
+        shareMessage = `تطبيق القاموس القبطي الناطق Coptic Ⲭⲏⲙⲓ بدون إنترنت بعد تحميل الصوتيات لأول مرة، وتقدر من خلاله تتعلم اللغة القبطية من الصفر، وتقرأ الكتاب المقدس بالقبطية ولغات تانية مثل العبرية والسريانية واليونانية والإنجليزية، وتستفيد من مميزات وادوات حصرية اكتشفها بنفسك، كل ده متاح على الأندرويد والكمبيوتر والماك واللينكس وكمان من خلال بوتات الواتساب والتليجرام والماسنجر.\n\nتقدر تحمل التطبيق بالنظام اللي يعجبك عن طريق الرابط:\nhttps://copticdictionry.neocities.org/downloads\n\nومتنساش تشارك الرابط مع كل احبائك ❤️😍`;
       } else if (lang === "en") {
-        shareMessage = `You can download the coptic ⲭⲏⲙⲓ app via this link:\n${currentAppLink}\n\nThe app features an advanced Coptic dictionary and a section for learning the Coptic language from scratch offline.`;
+        shareMessage = `The Coptic Ⲭⲏⲙⲓ speaking Coptic dictionary app works offline after downloading the audio for the first time. With it you can learn the Coptic language from scratch, read the Bible in Coptic and other languages such as Hebrew, Syriac, Greek and English, and enjoy exclusive features and tools to discover for yourself. All of this is available on Android, Windows, Mac and Linux, and also through WhatsApp, Telegram and Messenger bots.\n\nYou can download the app for the system you like via this link:\nhttps://copticdictionry.neocities.org/downloads?lang=en\n\nDon't forget to share the link with all your loved ones ❤️😍`;
       } else if (lang === "fr") {
-        shareMessage = `Vous pouvez télécharger l'application coptic ⲭⲏⲙⲓ via ce lien :\n${currentAppLink}\n\nL'application propose un dictionnaire copte avancé et une section pour apprendre la langue copte à partir de zéro hors ligne.`;
+        shareMessage = `L'application du dictionnaire copte parlant Coptic Ⲭⲏⲙⲓ fonctionne hors ligne après le premier téléchargement des audios. Elle vous permet d'apprendre la langue copte à partir de zéro, de lire la Bible en copte et dans d'autres langues comme l'hébreu, le syriaque, le grec et l'anglais, et de profiter de fonctionnalités et d'outils exclusifs à découvrir par vous-même. Tout cela est disponible sur Android, Windows, Mac et Linux, ainsi que via les bots WhatsApp, Telegram et Messenger.\n\nVous pouvez télécharger l'application pour le système de votre choix via ce lien :\nhttps://copticdictionry.neocities.org/downloads?lang=fr\n\nN'oubliez pas de partager le lien avec tous vos proches ❤️😍`;
       } else if (lang === "de") {
-        shareMessage = `Sie können die coptic ⲭⲏⲙⲓ App über diesen Link herunterladen:\n${currentAppLink}\n\nDie App bietet ein fortschrittliches koptisches Wörterbuch und einen Bereich zum Erlernen der koptischen Sprache von Grund auf offline.`;
+        shareMessage = `Die sprechende koptische Wörterbuch-App Coptic Ⲭⲏⲙⲓ funktioniert offline, nachdem die Audiodateien einmal heruntergeladen wurden. Damit können Sie die koptische Sprache von Grund auf lernen, die Bibel auf Koptisch und in anderen Sprachen wie Hebräisch, Syrisch, Griechisch und Englisch lesen und exklusive Funktionen und Werkzeuge selbst entdecken. All das ist für Android, Windows, Mac und Linux verfügbar und auch über WhatsApp-, Telegram- und Messenger-Bots.\n\nSie können die App für Ihr bevorzugtes System über diesen Link herunterladen:\nhttps://copticdictionry.neocities.org/downloads?lang=de\n\nVergessen Sie nicht, den Link mit all Ihren Lieben zu teilen ❤️😍`;
       } else {
-        shareMessage = `${t.appName} - ${t.appSub}\n${t.about.description}\n\n${t.word.moreWordsDownload}${currentAppLink}`;
+        shareMessage = `${t.appName} - ${t.appSub}\n${t.about.description}\n\n${t.word.moreWordsDownload}https://copticdictionry.neocities.org/downloads`;
       }
 
       await Share.share({
