@@ -1,0 +1,76 @@
+name: android-donate-capture
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack payload
+        env:
+          PAYLOAD: |
+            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
+        run: |
+          mkdir -p /tmp/payload
+          printf '%s' "$PAYLOAD" | base64 -d | tar xz -C /tmp/payload
+          ls -la /tmp/payload
+
+      - name: Download the published APK
+        run: |
+          curl -fSL --retry 3 -o Coptic.Dictionary.1.3.1.apk https://github.com/abr429701-oss/coptic-dictionary-mobile/releases/download/v1.3.1/Coptic.Dictionary.1.3.1.apk
+          ls -la Coptic.Dictionary.1.3.1.apk
+
+      - name: Capture the About screen and donate panel
+        run: bash /tmp/payload/capture-donate.sh Coptic.Dictionary.1.3.1.apk
+
+      - name: Upload capture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: donate-capture
+          path: capture-donate/
+          retention-days: 2
+
+      - name: Put capture on the preview branch
+        if: always()
+        run: |
+          set +e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c donate-preview
+          git add -f capture-donate || true
+          git commit -m "donate capture" || true
+          git push -f origin donate-preview || true
+          exit 0
