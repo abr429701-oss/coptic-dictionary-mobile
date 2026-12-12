@@ -341,7 +341,7 @@ export default function AboutScreen({ compactHeader = false }: { compactHeader?:
         <View style={styles.section}>
           <TouchableOpacity
             accessibilityRole="button"
-            onPress={() => setDonateOpen(true)}
+            onPress={() => { logActivity("donate_click", undefined, "open"); setDonateOpen(true); }}
             style={[styles.accordionHeader, rowStyle, { backgroundColor: colors.card, borderColor: colors.border }]}
             activeOpacity={0.78}
             accessibilityLabel={t.donate.menuLabel}
