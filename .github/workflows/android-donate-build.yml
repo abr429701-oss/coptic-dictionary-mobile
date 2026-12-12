@@ -177,6 +177,15 @@ jobs:
           grep -q "versionName='1.3.1'" badging.txt
           echo "apk bytes: $(stat -c %s Coptic.Dictionary.1.3.1.apk)"
 
+      - name: Replace the APK behind the v1.3.1 link
+        if: ${{ inputs.publish == true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release upload v1.3.1 Coptic.Dictionary.1.3.1.apk --clobber --repo abr429701-oss/coptic-dictionary-mobile
+          gh release view v1.3.1 --repo abr429701-oss/coptic-dictionary-mobile --json assets -q '.assets[] | "\(.name) \(.size) bytes"'
+
       - name: Capture phone-size screenshots
         run: bash /tmp/payload/capture-donate.sh Coptic.Dictionary.1.3.1.apk
 
@@ -203,11 +212,3 @@ jobs:
           git push -f origin donate-preview || echo "preview branch push failed"
           exit 0
 
-      - name: Replace the APK behind the v1.3.1 link
-        if: ${{ inputs.publish == true }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -e
-          gh release upload v1.3.1 Coptic.Dictionary.1.3.1.apk --clobber --repo abr429701-oss/coptic-dictionary-mobile
-          gh release view v1.3.1 --repo abr429701-oss/coptic-dictionary-mobile --json assets -q '.assets[] | "\(.name) \(.size) bytes"'
