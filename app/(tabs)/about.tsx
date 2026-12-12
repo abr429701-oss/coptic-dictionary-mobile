@@ -227,7 +227,7 @@ export default function AboutScreen({ compactHeader = false }: { compactHeader?:
   ];
 
   const websiteUrl = remoteSettings.content.websiteUrl;
-  const desktopDownloadFallback = lang === "en" ? "Download the desktop app" : lang === "fr" ? "Télécharger l’application pour ordinateur" : lang === "de" ? "Desktop-App herunterladen" : "تحميل التطبيق للكمبيوتر";
+  const desktopDownloadFallback = lang === "en" ? "Download the app for all systems" : lang === "fr" ? "Télécharger l’application pour tous les systèmes" : lang === "de" ? "App für alle Systeme herunterladen" : "تحميل التطبيق لجميع الأنظمة";
   const desktopDownloadLabel = remoteSettings.labels.about_desktop_download.trim() || desktopDownloadFallback;
   const desktopDownloadUrl = remoteSettings.content.desktopDownloadUrl;
   const usefulBots = remoteSettings.usefulBots;
