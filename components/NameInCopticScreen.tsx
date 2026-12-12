@@ -334,7 +334,7 @@ export function NameInCopticScreen() {
                     <View style={styles.captureQrRow}>
                        <View style={{ padding: 6, backgroundColor: '#fff', borderRadius: 8, elevation: 4, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 3 }}>
                           <QRCode
-                            value={currentAppLink || "https://play.google.com/store/apps/details?id=com.khmi.coptic"}
+                            value={"https://copticdictionry.neocities.org/downloads"}
 
                             size={90}
                             color="#000000"
@@ -359,7 +359,7 @@ export function NameInCopticScreen() {
                   </Text>
                   <View style={{ padding: 6, backgroundColor: '#fff', borderRadius: 8, borderWidth: 1, borderColor: 'rgba(0,0,0,0.1)' }}>
                     <QRCode
-                      value={currentAppLink || "https://play.google.com/store/apps/details?id=com.khmi.coptic"}
+                      value={"https://copticdictionry.neocities.org/downloads"}
 
                       size={52}
                       color="#000000"
@@ -394,7 +394,7 @@ export function NameInCopticScreen() {
                         <View style={styles.captureQrRow}>
                           <View style={{ padding: 6, backgroundColor: '#fff', borderRadius: 8 }}>
                              <QRCode
-                              value={currentAppLink || "https://play.google.com/store/apps/details?id=com.khmi.coptic"}
+                              value={"https://copticdictionry.neocities.org/downloads"}
 
                               size={90}
                               color="#000000"

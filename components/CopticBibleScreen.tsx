@@ -1077,7 +1077,7 @@ export function CopticBibleScreen() {
       }));
       if (currentAppLink) {
         const qrCode = qrcode(0, 'M');
-        qrCode.addData(currentAppLink);
+        qrCode.addData("https://copticdictionry.neocities.org/downloads");
         qrCode.make();
         const qrBase64 = qrCode.createDataURL(6, 2).split(',')[1];
         docChildren.push(new Paragraph({
@@ -1695,7 +1695,7 @@ export function CopticBibleScreen() {
               {/* Footer (Bottom) */}
               <View style={styles.posterFooter}>
                 <View style={styles.posterQRContainer}>
-                  <QRCode value={currentAppLink} size={90} backgroundColor="white" color="black" quietZone={2} />
+                  <QRCode value={"https://copticdictionry.neocities.org/downloads"} size={90} backgroundColor="white" color="black" quietZone={2} />
                 </View>
                 <Text style={[styles.posterBottomPromo, { writingDirection: lang === 'ar' ? 'rtl' : 'ltr', textAlign: 'center' }]}>{t.handwriting.promo}</Text>
                 <Text style={styles.posterBottomCredit}>Ebram merzik</Text>
