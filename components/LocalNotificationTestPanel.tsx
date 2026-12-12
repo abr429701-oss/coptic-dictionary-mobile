@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import * as Notifications from "expo-notifications";
 import { useLang } from "@/contexts/LanguageContext";
@@ -9,6 +9,7 @@ import { loadEntries } from "@/hooks/useOfflineStorage";
 import { buildDateInfo } from "@/lib/coptic-calendar";
 
 const TEST_TYPE = "admin_notification_test";
+const ADMIN_TEST_CHANNEL_ID = "admin-test-channel";
 const GOLD = "#C8A951";
 const MUTED = "#94A3B8";
 type TestKind = "daily_word" | "gregorian_new_year" | "coptic_new_year" | "coptic_month" | "audio_first_download" | "audio_continue_download";
@@ -110,14 +111,29 @@ export function LocalNotificationTestPanel() {
         body = lang === "ar" ? `التاريخ القبطي اليوم: ${dateInfo.copticDay} ${dateInfo.copticMonth} ${dateInfo.copticYear}. هذا اختبار في اليوم الذي اخترته، وليس شرطًا أن يكون أول الشهر.` : `Coptic date: ${dateInfo.copticDay} ${dateInfo.copticMonth} ${dateInfo.copticYear}. This test uses your chosen date, not necessarily the first of the month.`;
       }
 
+      if (Platform.OS === "android") {
+        await Notifications.setNotificationChannelAsync(ADMIN_TEST_CHANNEL_ID, {
+          name: "اختبار إشعارات الأدمن",
+          importance: Notifications.AndroidImportance.MAX,
+          vibrationPattern: [0, 250, 250, 250],
+          lightColor: "#FF231F7C",
+          sound: "notification.wav",
+          enableLights: true,
+          enableVibrate: true,
+          showBadge: true,
+        });
+      }
+
       await Notifications.scheduleNotificationAsync({
         content: {
           title: localizedTitle(kind, lang),
           body,
           data: { type: TEST_TYPE, testKind: kind, scheduledFor: scheduledAt.toISOString(), isLocal: true },
+          sound: "notification.wav",
           priority: Notifications.AndroidNotificationPriority.MAX,
+          channelId: ADMIN_TEST_CHANNEL_ID,
         } as any,
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: Math.max(1, Math.ceil((scheduledAt.getTime() - Date.now()) / 1000)), repeats: false },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, channelId: ADMIN_TEST_CHANNEL_ID, seconds: Math.max(1, Math.ceil((scheduledAt.getTime() - Date.now()) / 1000)), repeats: false },
       });
       await refreshTests();
       Alert.alert("تمت جدولة الاختبار", `${kinds.find((item) => item.value === kind)?.label}\n${scheduledAt.toLocaleString("ar-EG")}`);
